@@ -1,4 +1,4 @@
-![thingful logo](http://i1206.photobucket.com/albums/bb443/marco_thingful/thingful-logo_zpspvngj5qk.png)
+![thingful logo](http://i1206.photobucket.com/albums/bb443/marco_thingful/thingful-logo_zpst9u8k9je.png)
 
 # What is thingfulx?
 
