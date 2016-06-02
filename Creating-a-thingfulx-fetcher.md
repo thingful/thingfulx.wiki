@@ -11,6 +11,17 @@ To accomplish the above tasks a thingfulx.Fetcher must implement the `thingfulx.
 - Provider() *Provider
 - URLS(userAgent string, client *http.Client, delay time.Duration) ([]string, error)
 
+## Before getting started
+Ensure the data provider will allow third parties web crawlers to inspect their dataset.
+In order to do so you must ensure the `robots.txt` file does not disallow our agent `Pomelo` from inspecting a website.
+A common way for `robots.txt` files to stop web crawlers is to include the following rule:
+
+```
+User-agent: *
+Disallow: /
+```
+You can check the `robots.txt` file using this [free online tool](https://webmaster.yandex.com/robots.xml).
+
 ## Getting started
 The easiest way to start writing a fetcher is to clone the existing `thingfulx.Fetcher` template that will provide a scaffolding for the fetcher you will build.
 
@@ -39,7 +50,7 @@ Run `make help` for a full list of available commands. This file has been includ
 - **data folder**: a folder containing dummy data (usually in .json or .xml format) used for testing purposes. This data should represent a sample response from the data provider. We recommend to use at least a good response sample and a bad (or truncated) response to test against in order to verify that the fetcher can handle both scenarios. Feel free to add more data samples as you feel necessary.
 
 This folder structure is a starting point that will provide you with basic set up before you start developing your fetcher.
-In most cases the files provided are enough to contain the whole fetcher codebase. When dealing with particularly complex data sets it may become necessary to add more files in order to keep the project tidy, logic and organized. 
+In most cases the files provided are enough to contain the whole fetcher codebase. When dealing with particularly complex data sets it may become necessary to add more files in order to keep the project tidy, logic and organized.
 
 ## Choose a package name
 Package names must be lowercase and include the data provider if possible. For instance if the data provider is called <traffic monitor> and the dataset that will be index is about <traffic in London> a good package name could be <trafficmonitorlondon>. 
