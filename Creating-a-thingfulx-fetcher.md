@@ -1,5 +1,5 @@
 A Thingful fetcher is a little Golang application that can retrieve and parse data from a remote data provider, which could be an API, a document to download or and HTML page to scrape.
-The fetcher must be able to fulfill any authentication requirements and return back a slice of parsed Thing instances extracted from that data source.
+The fetcher must be able to fulfil any authentication requirements and return back a slice of parsed Thing instances extracted from that data source.
 
 The main tasks of the fetcher are:
 1) to describe the upstream data provider that will be indexed.
@@ -16,7 +16,7 @@ The easiest way to start writing a fetcher is to clone the existing `thingfulx.F
 
 Run `git clone git@bitbucket.org:thingful/template.git` to get a copy of the `thingfulx.Fetcher`.
 
-Rename the template folder named coording to your package name (see _Choose a package name_ chapter below for more info).
+Rename the template folder named according to your package name (see _Choose a package name_ chapter below for more info).
 
 Install [glide](https://github.com/Masterminds/glide) if you don't have it and inside your root directory of your project run `glide up` to install the necessary packages.
 
@@ -32,9 +32,9 @@ The template folder structure contains the following files:
 - **README.md** : a brief description of the project written in markup language. The README file should at least contain the name of the fetcher and the data provider.
 - **fetcher.go** : the main file that implements the fetcher's functionalities.
 - **fetcher_test.go** : a set of tests that ensure the fetcher's functionalities work as intended.
-- **Makefile** : a [make file](http://www.gnu.org/software/make/manual/make.html) that provides helpers and shortcuts commands that simplyfies the way you interact with the package. 
-Run `make help` for a full list of available commands. This file has been included for your conveninece only, please do not edit it.
-- **glide.lock** and **glide.yaml** : glide files that track the dependecies required by the fecthcer. Please do not edit or delete these files.
+- **Makefile** : a [make file](http://www.gnu.org/software/make/manual/make.html) that provides helpers and shortcuts commands that simplifies the way you interact with the package. 
+Run `make help` for a full list of available commands. This file has been included for your convenience only, please do not edit it.
+- **glide.lock** and **glide.yaml** : glide files that track the dependencies required by the fetcher. Please do not edit or delete these files.
 - **.gitignore** : a list of files that should not be included with the repository.
 - **data folder**: a folder containing dummy data (usually in .json or .xml format) used for testing purposes. This data should represent a sample response from the data provider. We recommend to use at least a good response sample and a bad (or truncated) response to test against in order to verify that the fetcher can handle both scenarios. Feel free to add more data samples as you feel necessary.
 
@@ -43,7 +43,7 @@ In most cases the files provided are enough to contain the whole fetcher codebas
 
 ## Choose a package name
 Package names must be lowercase and include the data provider if possible. For instance if the data provider is called <traffic monitor> and the dataset that will be index is about <traffic in London> a good package name could be <trafficmonitorlondon>. 
-Dont't forget to change package names in all files to use your package name.
+Don't forget to change package names in all files to use your package name.
 
 See [the official documentation](https://golang.org/doc/code.html#PackageNames) for more details about packages.
 
@@ -65,7 +65,7 @@ const (
 See [this example](https://tour.golang.org/basics/15) for more details.
 
 ## Declaring variables
-If variables are needed by the script and the are quite long to define include them at the top of the file, after the constans block. Good variable candiates are maps that assign a literal value to a symbol.
+If variables are needed by the script and the are quite long to define include them at the top of the file, after the constants block. Good variable candidates are maps that assign a literal value to a symbol.
 
 ```
 var (
@@ -92,7 +92,7 @@ type vehicle struct {
 See [here](https://www.golang-book.com/books/intro/9) for more details about structs and interfaces.
 
 ## Declaring the fetcher struct
-Define your fetcher struct type which must contain the <provider> property and can contain any extra information needed by the fetcher when quering the upstream data provider (E.G. API key, accessToken, clientID, clientSecret etc.) Make sure to keep private (IE lowercase) any property that stores confidential data.
+Define your fetcher struct type which must contain the <provider> property and can contain any extra information needed by the fetcher when querying the upstream data provider (E.G. API key, accessToken, clientID, clientSecret etc.) Make sure to keep private (IE lowercase) any property that stores confidential data.
 
 ```
 type fetcher struct {
@@ -123,7 +123,7 @@ func NewFetcher() (thingfulx.Fetcher, error) {
 }
 ```
 
-## Instanciate the provider object
+## Instantiate the provider object
 Instantiate the Provider object that describes the upstream data provider.
 
 ```
@@ -197,10 +197,10 @@ Writing comments makes your code more understandable and will help the Thingful 
 Don't hesitate to write meaningful comments in order to document what you are doing. 
 
 ### Installing 3d parties packages
-Using 3rd parties packeages is allowed where necessary. Please use the `glide get <package name>` command to install them.
+Using 3rd parties packages is allowed where necessary. Please use the `glide get <package name>` command to install them.
 Refer to the [glide documentation](https://github.com/Masterminds/glide) for more info. 
 
-### Ensure your code is valid and beatiful.
+### Ensure your code is valid and beautiful.
 Run `go test` - or `make test` if you are using the Makefile - and `gometalinter` before shipping to ensure your code is valid and follows best practices. You can check test coverage running `go tool cover -html=coverage.out` or `make html` which will also generate an HTML presentation of the source code decorated with coverage information.
 
 ### Have fun
