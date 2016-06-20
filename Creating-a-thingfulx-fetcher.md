@@ -23,11 +23,10 @@ Disallow: /
 You can check the `robots.txt` file using this [free online tool](https://webmaster.yandex.com/robots.xml).
 
 ## Getting started
-The easiest way to start writing a fetcher is to clone the existing `thingfulx.Fetcher` template that will provide a scaffolding for the fetcher you will build.
+The easiest way to start writing a fetcher is to clone the existing template that will provide a scaffolding for the fetcher that you will build.
+Run `git clone git@bitbucket.org:thingful/fetcher-template-public.git` to get a copy of the `thingfulx.Fetcher` template.
 
-Run `git clone git@bitbucket.org:thingful/template.git` to get a copy of the `thingfulx.Fetcher`.
-
-Rename the template folder named according to your package name (see _Choose a package name_ chapter below for more info).
+Rename the template folder according to your package name (see _Choose a package name_ chapter below for more info).
 
 Install [glide](https://github.com/Masterminds/glide) if you don't have it and inside your root directory of your project run `glide up` to install the necessary packages.
 
