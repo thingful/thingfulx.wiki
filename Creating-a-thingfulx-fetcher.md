@@ -2,8 +2,11 @@ A Thingful fetcher is a little Golang application that can retrieve and parse da
 The fetcher must be able to fulfil any authentication requirements and return back a slice of parsed Thing instances extracted from that data source.
 
 The main tasks of the fetcher are:
+
 1) to describe the upstream data provider that will be indexed.
+
 2) to return a slice of strings containing the minimum set of URLS that should be indexed for this host.
+
 3) to get and parse data from an individual data provider source, and return a slice of Thing objects extracted from that source.
 
 To accomplish the above tasks a thingfulx.Fetcher must implement the `thingfulx.Fetcher` interface defined by the `thingfulx` library. This interface is agnostic in terms of protocol so an implementing class is free to perform whatever steps required to get the data. The thingfulx interface consists of the following methods:
