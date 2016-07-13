@@ -6,10 +6,13 @@ The main tasks of the fetcher are:
 2) to return a slice of strings containing the minimum set of URLS that should be indexed for this host.
 3) to get and parse data from an individual data provider source, and return a slice of Thing objects extracted from that source.
 
-To accomplish the above tasks a thingfulx.Fetcher must implement the `thingfulx.Fetcher` interface. This interface is agnostic in terms of protocol so an implementing class is free to perform whatever steps required to get the data. The thingfulx interface consists of the following methods:
-- Fetch(url, userAgent string, client *http.Client, timeProvider TimeProvider) ([]Thing, error)
+To accomplish the above tasks a thingfulx.Fetcher must implement the `thingfulx.Fetcher` interface defined by the `thingfulx` library. This interface is agnostic in terms of protocol so an implementing class is free to perform whatever steps required to get the data. The thingfulx interface consists of the following methods:
+- URLS(thingfulx.Client, delay time.Duration) ([]string, error)
+- Fetch(url string, client thingfulx.Client, timeProvider TimeProvider) ([]Thing, error).
 - Provider() *Provider
-- URLS(userAgent string, client *http.Client, delay time.Duration) ([]string, error)
+Please note that these functionalities work independently for each other.
+The fetcher it is not expected to feed the Fetch method with URLs as this will be managed by Pomelo, our main application. 
+The three methods are discussed in more details below.
 
 ## Before getting started
 Ensure the data provider will allow third parties web crawlers to inspect their dataset.
@@ -28,7 +31,7 @@ Run `git clone git@bitbucket.org:thingful/fetcher-template-public.git` to get a 
 
 Rename the template folder according to your package name (see _Choose a package name_ chapter below for more info).
 
-Install [glide](https://github.com/Masterminds/glide) if you don't have it and inside your root directory of your project run `glide up` to install the necessary packages.
+We like to use [Glide](https://github.com/Masterminds/glide) for managing dependencies. The Glide github page provides information about how to install it and use it. Once it is installed run `glide up` to install the necessary packages.
 
 ## A real world example
 If you want to see a real example clone our `Open Notify` fetcher that retrieves the current location of the International Space Station (ISS).
@@ -41,18 +44,18 @@ To clone the project run `git clone git@bitbucket.org:thingful/opennotify-public
 The template folder structure contains the following files:
 - **README.md** : a brief description of the project written in markup language. The README file should at least contain the name of the fetcher and the data provider.
 - **fetcher.go** : the main file that implements the fetcher's functionalities.
-- **fetcher_test.go** : a set of tests that ensure the fetcher's functionalities work as intended.
-- **Makefile** : a [make file](http://www.gnu.org/software/make/manual/make.html) that provides helpers and shortcuts commands that simplifies the way you interact with the package. 
-Run `make help` for a full list of available commands. This file has been included for your convenience only, please do not edit it.
-- **glide.lock** and **glide.yaml** : glide files that track the dependencies required by the fetcher. Please do not edit or delete these files.
+- **fetcher_test.go** : a set of tests to ensure the fetcher's functionalities work as intended.
+- **Makefile** : a [make file](http://www.gnu.org/software/make/manual/make.html) providing a set of shortcuts that simplifies the way you interact with the package. 
+Run `make help` for a full list of available commands.
+- **glide.lock** and **glide.yaml** : glide files that track the dependencies required by the fetcher and their version. Please do not edit or delete these files.
 - **.gitignore** : a list of files that should not be included with the repository.
-- **data folder**: a folder containing dummy data (usually in .json or .xml format) used for testing purposes. This data should represent a sample response from the data provider. We recommend to use at least a good response sample and a bad (or truncated) response to test against in order to verify that the fetcher can handle both scenarios. Feel free to add more data samples as you feel necessary.
+- **data folder**: a folder containing dummy data (usually formatted as .json or .xml) used for testing purposes. This data should represent a sample response from the data provider. We recommend to use at least a good response sample and a bad (or truncated) response to test against in order to verify that the fetcher can handle both scenarios. Feel free to add more data samples as you feel necessary.
 
-This folder structure is a starting point that will provide you with basic set up before you start developing your fetcher.
-In most cases the files provided are enough to contain the whole fetcher codebase. When dealing with particularly complex data sets it may become necessary to add more files in order to keep the project tidy, logic and organized.
+The provided folder structure is a meant to be used as a starting point while developing your fetcher.
+In most cases the files provided are enough to contain the whole fetcher codebase. When dealing with particularly complex datasets it may become necessary to add more files in order to keep the project well organized.
 
 ## Choose a package name
-Package names must be lowercase and include the data provider if possible. For instance if the data provider is called <traffic monitor> and the dataset that will be index is about <traffic in London> a good package name could be <trafficmonitorlondon>. 
+Package names must be lowercase and should include the data provider name if possible. For instance if the data provider is called <traffic monitor> and the dataset that will be index is about <traffic in London> a good package name could be <trafficmonitorlondon>. 
 Don't forget to change package names in all files to use your package name.
 
 See [the official documentation](https://golang.org/doc/code.html#PackageNames) for more details about packages.
@@ -60,7 +63,7 @@ See [the official documentation](https://golang.org/doc/code.html#PackageNames) 
 
 ## Declaring constants
 Constant declaration must happen at the top of the file, after the `import` statement.
-Please use uppercase when declaing them. Good candidates for constants are the provider name, the base url that will be queried or any API endpoints, metatdata associated with the fetcher etc.
+Please use uppercase when declaring them. Good candidates for constants are the provider name, the base url that will be queried or any API endpoints, metatdata associated with the fetcher etc.
 
 ```
 const (
@@ -90,7 +93,7 @@ See [this example](https://tour.golang.org/basics/10) for more details.
 
 
 ## Declaring structs for parsing incoming data
-Whether the incoming data is JSON, XML or CSV declare the stuct(s) needed to parse it after the constans block.
+Whether the incoming data is JSON, XML or CSV declare the stuct(s) needed to parse it after the constants block.
 
 ```
 type vehicle struct {
@@ -102,7 +105,7 @@ type vehicle struct {
 See [here](https://www.golang-book.com/books/intro/9) for more details about structs and interfaces.
 
 ## Declaring the fetcher struct
-Define your fetcher struct type which must contain the <provider> property and can contain any extra information needed by the fetcher when querying the upstream data provider (E.G. API key, accessToken, clientID, clientSecret etc.) Make sure to keep private (IE lowercase) any property that stores confidential data.
+Define your fetcher struct type which must contain the <provider> property and can contain any extra information needed by the fetcher when querying the upstream data provider (e.g. API key, accessToken, clientID, clientSecret etc.) Make sure to keep private (IE lowercase) any property that stores confidential data.
 
 ```
 type fetcher struct {
@@ -147,17 +150,16 @@ This method must returns the minimum set of URLs required to fully index this da
 The list of URLs returned will be be used by Thingful to retrieve data about a single data instance.
 
 ```
-func (f fetcher) URLS(userAgent string, client *http.Client, delay time.Duration) ([]string, error) {
+func (f fetcher) URLS(client thingfulx.Client, delay time.Duration) ([]string, error) {
 	return []string{"http://www.traffic-monitor.com"}, nil
 }
 ```
 
 ## Implementing the fetcher `Fetch` method
-This method is responsible for fetching an individual resource from the upstream provider. It should return a 
-`thingfulx.Thing` containing all the necessary attributes.
+This method is responsible for fetching an individual resource from the upstream provider. It must return a `thingfulx.Thing` containing all the necessary attributes.
 
 ```
-func (f fetcher) Fetch(url, userAgent string, client *http.Client, timeProvider thingfulx.TimeProvider) ([]thingfulx.Thing, error) {
+func (f fetcher) Fetch(url string, client *http.Client, timeProvider thingfulx.TimeProvider) ([]thingfulx.Thing, error) {
 	
 	... start pseudocode ...
 
@@ -175,7 +177,7 @@ func (f fetcher) Fetch(url, userAgent string, client *http.Client, timeProvider 
 	thing := thingfulx.Thing{
 		Title: "foo"
 		Description: "bar"
-		....
+		...
 	}
 
 	// return the thing
@@ -196,10 +198,6 @@ The following methods should be tested if possible:
 
 See [the official documentation](https://golang.org/doc/code.html#Testing) for more details about testing.
 
-## Shipping the fetcher
-.. To do ..
-
-
 ## General notes
 
 ### Comment what you do
@@ -212,6 +210,7 @@ Refer to the [glide documentation](https://github.com/Masterminds/glide) for mor
 
 ### Ensure your code is valid and beautiful.
 Run `go test` - or `make test` if you are using the Makefile - and `gometalinter` before shipping to ensure your code is valid and follows best practices. You can check test coverage running `go tool cover -html=coverage.out` or `make html` which will also generate an HTML presentation of the source code decorated with coverage information.
+Running `go fmt` to format your code is strongly recommended too.
 
 ### Have fun
 Enjoy coding and pat yourself on the back after you have completed a Thingful fetcher!
