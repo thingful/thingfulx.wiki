@@ -10,9 +10,10 @@ The main tasks of the fetcher are:
 3) to get and parse data from an individual data provider source, and return a slice of Thing objects extracted from that source.
 
 To accomplish the above tasks a thingfulx.Fetcher must implement the `thingfulx.Fetcher` interface defined by the `thingfulx` library. This interface is agnostic in terms of protocol so an implementing class is free to perform whatever steps required to get the data. The thingfulx interface consists of the following methods:
+- Provider() *Provider
 - URLS(thingfulx.Client, delay time.Duration) ([]string, error)
 - Fetch(url string, client thingfulx.Client, timeProvider TimeProvider) ([]Thing, error).
-- Provider() *Provider
+
 Please note that these functionalities work independently for each other.
 The fetcher it is not expected to feed the Fetch method with URLs as this will be managed by Pomelo, our main application. 
 The three methods are discussed in more details below.
@@ -30,7 +31,7 @@ You can check the `robots.txt` file using this [free online tool](https://webmas
 
 ## Getting started
 The easiest way to start writing a fetcher is to clone the existing template that will provide a scaffolding for the fetcher that you will build.
-Run `git clone git@bitbucket.org:thingful/fetcher-template-public.git` to get a copy of the `thingfulx.Fetcher` template.
+Run `git clone git@bitbucket.org:thingful/template.git` to get a copy of the `thingfulx.Fetcher` template.
 
 Rename the template folder according to your package name (see _Choose a package name_ chapter below for more info).
 
