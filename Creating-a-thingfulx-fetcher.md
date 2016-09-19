@@ -186,7 +186,7 @@ func (f fetcher) Fetch(url string, client *http.Client, timeProvider thingfulx.T
 		Description: "bar"
 		...
 	}
-        
+
         // add thing to things
         things = append(things, thing)
 
