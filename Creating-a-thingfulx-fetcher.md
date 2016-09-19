@@ -27,7 +27,7 @@ A common way for `robots.txt` files to stop web crawlers is to include the follo
 User-agent: *
 Disallow: /
 ```
-You can check the `robots.txt` file using this [free online tool](https://webmaster.yandex.com/robots.xml).
+You can check the `robots.txt` file using this [free online tool](https://en.onpage.org/free-tools/robots-txt/).
 
 ## Getting started
 The easiest way to start writing a fetcher is to clone the existing template that will provide a scaffolding for the fetcher that you will build.
