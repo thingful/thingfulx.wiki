@@ -177,8 +177,8 @@ func (f fetcher) Fetch(url string, client *http.Client, timeProvider thingfulx.T
 	reader := bytes.NewReader(dataBytes)
 	json.NewDecoder(reader).Decode(&vehicle)
 
-        // create slices of thingfulx Thing
-        things := []thingfulx.Thing{}
+	// create slices of thingfulx Thing
+	things := []thingfulx.Thing{}
 
 	// build a new thingfulx Thing
 	thing := thingfulx.Thing{
@@ -187,8 +187,8 @@ func (f fetcher) Fetch(url string, client *http.Client, timeProvider thingfulx.T
 		...
 	}
 
-        // add thing to things
-        things = append(things, thing)
+	// add thing to things
+	things = append(things, thing)
 
 	// return slices of thing
 	return things, nil
