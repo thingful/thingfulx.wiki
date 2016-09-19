@@ -160,7 +160,7 @@ func (f fetcher) URLS(client thingfulx.Client, delay time.Duration) ([]string, e
 ```
 
 ## Implementing the fetcher `Fetch` method
-This method is responsible for fetching an individual resource from the upstream provider. It must return a `thingfulx.Thing` containing all the necessary attributes.
+This method is responsible for fetching an individual resource from the upstream provider. It must return slices of `thingfulx.Thing` containing all the necessary attributes.
 
 ```
 func (f fetcher) Fetch(url string, client *http.Client, timeProvider thingfulx.TimeProvider) ([]thingfulx.Thing, error) {
@@ -177,14 +177,20 @@ func (f fetcher) Fetch(url string, client *http.Client, timeProvider thingfulx.T
 	reader := bytes.NewReader(dataBytes)
 	json.NewDecoder(reader).Decode(&vehicle)
 
+        // create slices of thingfulx Thing
+        things := []thingfulx.Thing{}
+
 	// build a new thingfulx Thing
 	thing := thingfulx.Thing{
 		Title: "foo"
 		Description: "bar"
 		...
 	}
+        
+        // add thing to things
+        things = append(things, thing)
 
-	// return the thing
+	// return slices of thing
 	return things, nil
 
 	... end pseudocode ...
