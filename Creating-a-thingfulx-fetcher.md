@@ -42,7 +42,7 @@ If you want to see a real example clone our `Open Notify` fetcher that retrieves
 
 Feel free to play and experiment with it in order to get a better understanding of how a fetcher works. 
 
-To clone the project run `git@bitbucket.org:thingful/opennotify-public.git`
+To clone the project run `git@bitbucket.org:thingful/opennotify.git`
 
 ## Folder structure
 The template folder structure contains the following files:
