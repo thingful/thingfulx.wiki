@@ -38,7 +38,7 @@ Rename the template folder according to your package name (see _Choose a package
 We like to use [Glide](https://github.com/Masterminds/glide) for managing dependencies. The Glide github page provides information about how to install it and use it. Once it is installed run `glide up` to install the necessary packages.
 
 ## A real world example
-If you want to see a real example clone our `Bath Air Quality` fetcher that gets data from the almost real time air monitoring stations in Bath, UK. 
+If you want to see a real example clone our `Bath Air Quality` fetcher that retrieves data from the real time air monitoring stations in Bath, UK. 
 
 Feel free to play and experiment with it in order to get a better understanding of how a fetcher works. 
 
